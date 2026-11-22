@@ -10,7 +10,7 @@ test.beforeAll('Hooks Before All', async({browser})=> {
 })
 
 test.beforeEach('before', async({},testInfo:TestInfo)=> {
-    if(testInfo.title=="TC_08"&&"TC_09"&&"TC_10"){
+    if(testInfo.title=="TC_08"||"TC_09"||"TC_10"){
     await page.getByRole('link', { name: 'Log in' }).click();
     await page.getByRole('textbox', { name: 'Email:' }).fill('jatinhari@yahoo.com')
     await page.getByLabel('Password:').fill('123456');
@@ -23,7 +23,7 @@ test.beforeEach('before', async({},testInfo:TestInfo)=> {
 })
 
 test.afterEach('after', async({},testInfo:TestInfo)=>{
-    if(testInfo.title=="TC_08"&&"TC_09"&&"TC_10"){
+    if(testInfo.title=="TC_08"||"TC_09"||"TC_10"){
       await page.getByRole('link', {name: 'Log out'}).click();
     console.log('AfterEach');  
     } 
@@ -39,7 +39,7 @@ test.afterAll('Afterall', async()=>{
 })
 
 test('TC_01', async({})=> {
-    expect(await page.getByRole('link', {name: 'Demo Web Shop'} )).toBeVisible();  
+    expect(await page.getByRole('link', { name: 'Log in' })).toBeVisible();  
     console.log('TC_01 is passed: Open the demo web page');
     
 })

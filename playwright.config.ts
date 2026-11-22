@@ -15,7 +15,7 @@ export default defineConfig({
   //timeout:40000, //by jatin
   testDir: './tests',
   /* Run tests in files in parallel */
-  fullyParallel: false, //by jatin
+  fullyParallel: true, //by jatin
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
@@ -29,8 +29,8 @@ export default defineConfig({
   //            ['json', {outputFile:'results1.json'}],
   //            ['junit', {outputFile:'results2.xml'}]
 // ], // by jatin
-  reporter: 'html', 
-//reporter: "allure-playwright", // by jatin
+   reporter: 'html', 
+   //reporter: "allure-playwright", // by jatin
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
      screenshot: 'only-on-failure', //by jatin
