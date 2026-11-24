@@ -10,7 +10,7 @@ test.beforeAll('Hooks Before All', async({browser})=> {
 })
 
 test.beforeEach('before', async({},testInfo:TestInfo)=> {
-    if(testInfo.title=="TC_08"||"TC_09"||"TC_10"){
+    if(testInfo.title=="TC_08"&&"TC_09"&&"TC_10"){
     await page.getByRole('link', { name: 'Log in' }).click();
     await page.getByRole('textbox', { name: 'Email:' }).fill('jatinhari@yahoo.com')
     await page.getByLabel('Password:').fill('123456');
@@ -23,7 +23,7 @@ test.beforeEach('before', async({},testInfo:TestInfo)=> {
 })
 
 test.afterEach('after', async({},testInfo:TestInfo)=>{
-    if(testInfo.title=="TC_08"||"TC_09"||"TC_10"){
+    if(testInfo.title=="TC_08"&&"TC_09"&&"TC_10"){
       await page.getByRole('link', {name: 'Log out'}).click();
     console.log('AfterEach');  
     } 
@@ -39,7 +39,8 @@ test.afterAll('Afterall', async()=>{
 })
 
 test('TC_01', async({})=> {
-    expect(await page.getByRole('link', { name: 'Log in' })).toBeVisible();  
+    await expect(page).toHaveURL("https://demowebshop.tricentis.com/");
+    await expect(page).toHaveTitle(/Demo Web Shop/);  
     console.log('TC_01 is passed: Open the demo web page');
     
 })
@@ -69,21 +70,19 @@ test('TC_05', async({})=> {
 })
 
 test('TC_06', async({})=> {
-    await page.getByRole('link', { name: 'Log in' }).click();
-    await page.waitForTimeout(3000);
-    expect(await page.getByRole('link', { name: 'Log in' })).toBeVisible();
+    expect(await page.getByRole('link', { name: 'Log in' })).toBeEnabled();
+    expect(await page.getByLabel('Email:')).toBeVisible();
     console.log('TC_06 is passed: On home page Login link display and clickable');
     
 })
 
 test('TC_07', async({})=> {
     await page.getByRole('link', { name: 'Log in' }).click();
-    await page.getByRole('textbox', { name: 'Email:' }).fill('j@t.com');
+    await page.getByLabel('Email:').fill('j@t.com');
     await page.getByLabel('Password:').fill('1234');
     await page.locator('input.button-1.login-button').click();
-    await page.waitForTimeout(5000);
-    expect(await page.getByText('Login was unsuccessful. Please correct the errors and try again.')).toBeVisible();
-    expect(await page.getByText('The credentials provided are incorrect')).toBeVisible();
+    expect(await page.getByText('Login was unsuccessful. Please correct the errors and try again.',{ exact: true })).toBeVisible();
+    expect(await page.getByText('The credentials provided are incorrect',{exact: true})).toBeVisible();
     console.log('TC_07 is passed: Enter Login credentials are invalid');
     
 })
@@ -99,10 +98,11 @@ test('TC_09', async({})=> {
     await page.locator('#small-searchterms').fill('14.1 - INCH Laptop')
     await page.locator('input[type="submit"]').click
     await page.goto('https://demowebshop.tricentis.com/141-inch-laptop')
+    expect(await page.getByRole('link', { name: '14.1-inch Laptop' })).toBeVisible();
     await page.waitForTimeout(3000);
     await page.locator('#add-to-cart-button-31').click();
     await page.locator('span').filter({ hasText: 'Shopping cart' }).click();
-    await page.waitForTimeout(3000);
+    expect(await page.locator(`//tr[td[contains(., 'Remove:')]]//input[@type='checkbox']`)).toHaveCount(1);
     console.log('TC_09 : Is passed');
     
 })
@@ -120,6 +120,7 @@ test('TC_10', async({})=> {
     await page.locator(`//tr[td[contains(., 'Remove:')]]//input[@type='checkbox']`).click();
     await page.waitForTimeout(2000);
     await page.locator('input[name="updatecart"]').click();
+    expect(await page.locator(`//tr[td[contains(., 'Remove:')]]//input[@type='checkbox']`)).toHaveCount(0);
     console.log('TC_10 : Is passed with shopping cart clear');
     
 
