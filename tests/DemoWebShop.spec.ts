@@ -36,6 +36,18 @@ test.describe('Demo Web Shop', () => {
     await page.waitForTimeout(3000);
   });
 
+  test('logs in with valid credentials', async ({ page }) => {
+    await page.goto(homeUrl);
+    await page.getByRole('link', { name: 'Log in' }).click();
+    await page.getByLabel('Email:').fill('jatinhari@yahoo.com');
+    await page.getByLabel('Password:').fill('123456');
+    await page.getByRole('button', { name: 'Log in' }).click();
+
+    await expect(page.getByRole('link', { name: 'Log out' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'jatinhari@yahoo.com' })).toBeVisible();
+    await page.waitForTimeout(3000)
+  });
+
   test('rejects invalid login credentials', async ({ page }) => {
     await page.goto(homeUrl);
     await page.getByRole('link', { name: 'Log in' }).click();
