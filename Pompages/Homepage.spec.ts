@@ -8,7 +8,6 @@ export class Homepage {
        readonly Wishlist:Locator;
        readonly Facebook:Locator;
        readonly Twitter:Locator;
-       //readonly YouTube:Locator;
        readonly Google:Locator;
 
        constructor(page:Page){
@@ -19,7 +18,6 @@ export class Homepage {
         this.Wishlist= page.locator('span:has-text("Wishlist")');
         this.Facebook= page.getByRole('link', { name: 'Facebook' });
         this.Twitter= page.getByRole('link', { name: 'Twitter' });
-        //this.YouTube= page.getByRole('link', { name: 'YouTube' });
         this.Google=  page.getByRole('link', { name: 'Google+' })
 
 
@@ -31,7 +29,6 @@ export class Homepage {
         await this.Wishlist.click();
         await this.Facebook.click();
         await this.Twitter.click();
-        //await this.YouTube.click();
         await this.Google.click();
        }
 }

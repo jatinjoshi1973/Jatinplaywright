@@ -10,9 +10,11 @@ test('Loginpage', async ({ page }) => {
     await expect(log.logoutbutton).toBeVisible();
 });
 
-test('Homepage', async ({page}) => {
+test.only('Homepage', async ({page}) => {
     await page.goto('https://demowebshop.tricentis.com/');
     const Home = new Homepage(page);
+    await Home.Homepageurl();
+    await page.waitForTimeout(5000);
     await expect(Home.Register).toBeVisible();
     await expect(Home.Log_in).toBeVisible();
     await expect(Home.Shopping_cart).toBeVisible();
@@ -22,7 +24,7 @@ test('Homepage', async ({page}) => {
     await expect(Home.Google).toBeVisible();
 });
 
-test.only('product page adds and removes a product from the cart', async ({page}) => {
+test('product page adds and removes a product from the cart', async ({page}) => {
     await page.goto('https://demowebshop.tricentis.com/');
     const prod = new productpage(page);
     const productName = '14.1-inch Laptop';
