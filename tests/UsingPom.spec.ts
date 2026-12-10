@@ -10,7 +10,7 @@ test('Loginpage', async ({ page }) => {
     await expect(log.logoutbutton).toBeVisible();
 });
 
-test.only('Homepage', async ({page}) => {
+test('Homepage', async ({page}) => {
     await page.goto('https://demowebshop.tricentis.com/');
     const Home = new Homepage(page);
     await Home.Homepageurl();

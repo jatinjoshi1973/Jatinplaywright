@@ -45,10 +45,17 @@ export default defineConfig({
     
     // customized test id
     testIdAttribute:'id', // by jatin
+
+     browserName: 'chromium',
+        headless: false,
+        viewport: {width:1366, height:768},
+        launchOptions: {
+            args: ['--start-maximized=1366,768'],
+        },
     
-    // Maximize the browser
-    viewport: null,
   },
+
+  
 
   /* Configure projects for major browsers */
   projects: [
