@@ -15,7 +15,7 @@ export default defineConfig({
   //timeout:60000, //by jatin
   testDir: './tests',
   /* Run tests in files in parallel */
-  fullyParallel: false, //by jatin
+  fullyParallel: true, //by jatin
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
@@ -61,7 +61,11 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'],
+        trace: 'on-first-retry',
+        screenshot: 'only-on-failure',
+        video: 'retain-on-failure',
+       },
     },
 
     // {
