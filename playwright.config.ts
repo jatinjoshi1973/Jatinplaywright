@@ -61,11 +61,8 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'],
-        trace: 'on-first-retry',
-        screenshot: 'only-on-failure',
-        video: 'retain-on-failure',
-       },
+      use: { ...devices['Desktop Chrome']},
+            
     },
 
     // {
